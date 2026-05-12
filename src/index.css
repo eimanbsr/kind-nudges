@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-plus: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-lora: "Lora", ui-serif, Georgia, serif;
+  
+  --color-burgundy: #3D1C1C;
+  --color-tomato: #FF7F6B;
+  --color-banana: #FFB74D;
+  --color-sand: #F7F8FA;
+  --color-black: #1A1A1A;
+  --color-white: #FFFFFF;
+  --color-accent-pink: #FFD6D6;
+
+  --radius-glass: 0.5rem;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  body {
+    @apply text-black font-sans;
+    font-size: 20px;
+    line-height: 170%;
+    background-color: var(--color-sand);
+    background-attachment: fixed;
+    background: radial-gradient(circle at top right, #FFFFFF 0%, var(--color-sand) 100%);
+  }
+  
+  p {
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans;
+    font-weight: 100;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(3.12vw, 44px, 6.42vw);
+    line-height: 130%;
+    letter-spacing: -0.05rem;
+  }
+
+  h2 {
+    font-size: clamp(2.45vw, 34.6px, 5.05vw);
+    line-height: 140%;
+    letter-spacing: -0.05rem;
+  }
+
+  h3 {
+    font-size: clamp(1.7vw, 24px, 3.5vw);
+    line-height: 150%;
+    letter-spacing: -0.017rem;
+  }
+
+  button, 
+  a,
+  [role="button"],
+  .cursor-pointer-all button {
+    cursor: pointer !important;
+  }
+
+  @media (max-width: 850px) {
+    h1 {
+      font-size: 32px;
+      line-height: 130%;
+      letter-spacing: -0.05rem;
+    }
+    h2 {
+      font-size: 28px;
+      line-height: 120%;
+      letter-spacing: -0.04rem;
+    }
+    h3 {
+      font-size: 24px;
+      line-height: 120%;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-glass rounded-glass;
+  }
+  
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-sm rounded-glass;
+  }
+
+  .accent-button {
+    @apply bg-tomato text-white shadow-[0_10px_25px_-5px_rgba(255,127,107,0.3)] transition-all active:scale-95;
+  }
+
+  .caption1 {
+    font-size: 12px;
+    line-height: 180%;
+    letter-spacing: 0.02rem;
+  }
+  .caption2 {
+    font-size: 14px;
+    line-height: 170%;
+    letter-spacing: 0.015rem;
+  }
+  .body1 {
+    font-size: 16px;
+    line-height: 170%;
+  }
+  .body2 {
+    font-size: 18px;
+    line-height: 180%;
+  }
+  .body3 {
+    font-size: 20px;
+    line-height: 170%;
+  }
+  .display1 {
+    font-size: clamp(6.469vw, 103.6px, 8.623vw);
+    line-height: 100%;
+    letter-spacing: -0.15rem;
+  }
+  .display2 {
+    font-size: clamp(4.148vw, 66.3px, 5.528vw);
+    line-height: 120%;
+    letter-spacing: -0.08rem;
+  }
+
+  @media (max-width: 850px) {
+    .display1 {
+      font-size: 52px;
+      line-height: 110%;
+      letter-spacing: -0.07rem;
+    }
+    .display2 {
+      font-size: 40px;
+      line-height: 120%;
+      letter-spacing: -0.05rem;
+    }
+  }
+
+  /* Font Weights */
+  .weight-100 { font-weight: 100; }
+  .weight-200 { font-weight: 200; }
+  .weight-300 { font-weight: 300; }
+  .weight-400 { font-weight: 400; }
+  .weight-500 { font-weight: 500; }
+  .weight-600 { font-weight: 600; }
+  .weight-700 { font-weight: 700; }
+  .weight-800 { font-weight: 800; }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Hide everything by default when printing */
+  .print\:hidden,
+  #root > div > div:not(.print-only) {
+    display: none !important;
+  }
+  
+  /* Ensure the print container is visible and clean */
+  .print-only {
+    display: flex !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 210mm !important;
+    height: 297mm !important;
+    background: white !important;
+    z-index: 999999;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
